@@ -1,0 +1,220 @@
+forma penny
+
+// Penny design tokens.
+// Layers, read top to bottom:
+//   1. palette.*   raw colours. Only semantic tokens read them.
+//   2. semantic    surface.*, text.*, border.*, status.*, crew.*, bubble.*, night.*
+//   3. scale       space.*, radius.*, size.*, type.*, duration.*, easing.*, shadow.*
+// Components read semantic and scale tokens, never palette.
+
+theme
+  // 1. Palette
+  palette.white = #ffffff  scheme=fixed
+  palette.black = #000000  scheme=fixed
+  palette.gray.25 = #fafafb  scheme=fixed
+  palette.gray.50 = #f5f5f7  scheme=fixed
+  palette.gray.100 = #ececef  scheme=fixed
+  palette.gray.200 = #e2e2e6  scheme=fixed
+  palette.gray.300 = #cdcdd3  scheme=fixed
+  palette.gray.500 = #8e8e96  scheme=fixed
+  palette.gray.600 = #6b6b73  scheme=fixed
+  palette.gray.800 = #2b2b31  scheme=fixed
+  palette.gray.900 = #1a1a1f  scheme=fixed
+  palette.gray.950 = #0e0e11  scheme=fixed
+  palette.orange.500 = #ff6b2c  scheme=fixed
+  palette.yellow.500 = #f5b800  scheme=fixed
+  palette.green.500 = #22c27a  scheme=fixed
+  palette.blue.500 = #3b9eff  scheme=fixed
+  palette.pink.500 = #e66bd9  scheme=fixed
+  palette.red.500 = #e5484d  scheme=fixed
+
+  // 2. Surfaces
+  surface.page = light-dark(#faf9f7, #0f0e0e)
+  surface.raised = light-dark(#ffffff, #1a1818)
+  surface.sunken = light-dark(#f1f0ee, #252222)
+  surface.overlay = light-dark(#ffffff, #252222)
+  surface.inverse = light-dark(#2e2425, #f4f1ef)
+
+  // Text
+  text.primary = light-dark(#2e2425, #f4f1ef)  pair=surface.page
+  text.secondary = light-dark(#7a7070, #a8a09e)  pair=surface.page
+  text.tertiary = light-dark(#a39a98, #7a7270)
+  text.inverse = light-dark(#ffffff, #2e2425)  pair=surface.inverse
+  text.link = light-dark(#1f6fd1, #6cb6ff)
+
+  // Borders
+  border.hairline = light-dark(#eeecea, #2c2828)
+  border.strong = light-dark(#dedad7, #3a3534)
+
+  // Status: one colour, one meaning
+  status.positive = light-dark(#16a34a, #3ed68e)
+  status.positive.tint = light-dark(#e8f8ef, #10281b)
+  status.caution = light-dark(#b45309, #f5b800)
+  status.caution.tint = light-dark(#fdf3df, #2e2409)
+  status.critical = light-dark(#d92d33, #ff6b70)
+  status.critical.tint = light-dark(#fdecec, #301214)
+  status.info = light-dark(#1f6fd1, #6cb6ff)
+  status.info.tint = light-dark(#e8f1fd, #0f2136)
+
+  // Crew: each agent owns a hue. fill = mark and art, tint = soft background, ink = text on tint
+  crew.penny.fill = #ff6b2c  scheme=fixed
+  crew.penny.tint = light-dark(#fff1ea, #33190d)
+  crew.penny.ink = light-dark(#c2410c, #ffb089)
+  crew.mail.fill = #f5b800  scheme=fixed
+  crew.mail.tint = light-dark(#fff7dc, #2e2409)
+  crew.mail.ink = light-dark(#8a5a00, #ffd76a)
+  crew.finance.fill = #22c27a  scheme=fixed
+  crew.finance.tint = light-dark(#e6f8ef, #0f2a1d)
+  crew.finance.ink = light-dark(#0f7a4a, #7ee2b0)
+  crew.errand.fill = #3b9eff  scheme=fixed
+  crew.errand.tint = light-dark(#e8f3ff, #0f2136)
+  crew.errand.ink = light-dark(#1f6fd1, #8cc8ff)
+  crew.guard.fill = #e66bd9  scheme=fixed
+  crew.guard.tint = light-dark(#fcebfa, #2e1230)
+  crew.guard.ink = light-dark(#a8329c, #f5a8ee)
+  crew.mark.ink = #2e2425  scheme=fixed
+
+  // Chat bubbles
+  bubble.incoming.fill = light-dark(#f1f0ee, #252222)
+  bubble.incoming.ink = light-dark(#3b2f2f, #f4f1ef)  pair=bubble.incoming.fill
+  bubble.outgoing.fill = light-dark(#2e2425, #f4f1ef)
+  bubble.outgoing.ink = light-dark(#ffffff, #2e2425)  pair=bubble.outgoing.fill
+
+  // Night card: the dark task card stays dark in both schemes
+  night.surface = #0a0c10  scheme=fixed
+  night.line = #1c1f27  scheme=fixed
+  night.text = #f2f3f5  scheme=fixed
+  night.muted = #a3a6b0  scheme=fixed
+  night.action.fill = #ffffff  scheme=fixed
+  night.action.ink = #0a0c10  scheme=fixed
+
+  // Brands: the tile and glyph colours of the services Penny works in
+  brand.gmail.tile = #ffffff  scheme=fixed
+  brand.gmail.glyph = #ea4335  scheme=fixed
+  brand.calendar.tile = #ffffff  scheme=fixed
+  brand.calendar.glyph = #4285f4  scheme=fixed
+  brand.uber.tile = #000000  scheme=fixed
+  brand.uber.glyph = #ffffff  scheme=fixed
+  brand.netflix.tile = #000000  scheme=fixed
+  brand.netflix.glyph = #e50914  scheme=fixed
+  brand.whatsapp.tile = #25d366  scheme=fixed
+  brand.whatsapp.glyph = #ffffff  scheme=fixed
+  brand.dhl.tile = #ffcc00  scheme=fixed
+  brand.dhl.glyph = #d40511  scheme=fixed
+  brand.spotify.tile = #1ed760  scheme=fixed
+  brand.spotify.glyph = #000000  scheme=fixed
+  brand.airbnb.tile = #ff5a5f  scheme=fixed
+  brand.airbnb.glyph = #ffffff  scheme=fixed
+  brand.maps.tile = #ffffff  scheme=fixed
+  brand.maps.glyph = #34a853  scheme=fixed
+
+  // Controls
+  control.primary.fill = light-dark(#2e2425, #f4f1ef)
+  control.primary.ink = light-dark(#ffffff, #2e2425)  pair=control.primary.fill
+  control.secondary.fill = light-dark(#f1f0ee, #252222)
+  control.secondary.ink = light-dark(#2e2425, #f4f1ef)  pair=control.secondary.fill
+  control.floating.fill = light-dark(#ffffff, #252222)
+  control.destructive.ink = light-dark(#d92d33, #ff6b70)
+  AccentColor = light-dark(#2e2425, #f4f1ef)
+  control.toggle.on = light-dark(#5fa38f, #6fb8a2)
+  control.toggle.off = light-dark(#e4e1de, #3a3534)
+  control.toggle.knob = #ffffff  scheme=fixed
+
+  // 3. Space (4 pt grid)
+  space.none = 0px
+  space.xxs = 2px
+  space.xs = 4px
+  space.sm = 8px
+  space.md = 12px
+  space.lg = 16px
+  space.xl = 20px
+  space.xxl = 24px
+  space.xxxl = 32px
+  space.huge = 48px
+  space.screen = 16px
+
+  // Radius
+  radius.xs = 6px
+  radius.sm = 10px
+  radius.md = 14px
+  radius.lg = 24px
+  radius.xl = 28px
+  radius.bubble = 26px
+  radius.pill = 999px
+
+  // Size
+  size.icon.sm = 16px
+  size.icon.md = 20px
+  size.icon.lg = 24px
+  size.avatar.xs = 20px
+  size.avatar.sm = 28px
+  size.avatar.md = 36px
+  size.avatar.lg = 48px
+  size.control.sm = 32px
+  size.control.md = 44px
+  size.control.lg = 52px
+  size.hairline = 1px
+
+  // Type scale (Allo for words, Geist Mono for numbers, codes and tags)
+  family.text = "Allo", system-ui
+  family.mono = "Geist Mono", ui-monospace
+  type.display.size = 34px
+  type.display.leading = 40px
+  type.display.tracking = -0.8px
+  type.title.size = 26px
+  type.title.leading = 32px
+  type.title.tracking = -0.5px
+  type.heading.size = 20px
+  type.heading.leading = 26px
+  type.heading.tracking = -0.3px
+  type.headline.size = 17px
+  type.headline.leading = 22px
+  type.headline.tracking = -0.2px
+  type.body.size = 16px
+  type.body.leading = 22px
+  type.body.tracking = -0.15px
+  type.callout.size = 15px
+  type.callout.leading = 20px
+  type.callout.tracking = -0.1px
+  type.subhead.size = 14px
+  type.subhead.leading = 19px
+  type.subhead.tracking = -0.1px
+  type.footnote.size = 13px
+  type.footnote.leading = 18px
+  type.footnote.tracking = 0px
+  type.caption.size = 12px
+  type.caption.leading = 16px
+  type.caption.tracking = 0px
+  type.label.size = 11px
+  type.label.leading = 14px
+  type.label.tracking = 1.2px
+  type.numeral.size = 44px
+  type.numeral.leading = 50px
+  type.numeral.tracking = -1.6px
+
+  // Motion
+  duration.fast = 120ms
+  duration.base = 200ms
+  duration.slow = 320ms
+  easing.standard = cubic-bezier(0.2, 0, 0, 1)
+  easing.enter = cubic-bezier(0.16, 1, 0.3, 1)
+
+  // Elevation
+  shadow.card: box-shadow = 0 1px 2px rgb(46 36 37 / 0.04)
+  shadow.float: box-shadow = 0 6px 22px rgb(46 36 37 / 0.10)
+
+icons
+  icon.crew.penny = icon(svg "icons/crew-penny.svg")
+  icon.crew.mail = icon(svg "icons/crew-mail.svg")
+  icon.crew.finance = icon(svg "icons/crew-finance.svg")
+  icon.crew.errand = icon(svg "icons/crew-errand.svg")
+  icon.crew.guard = icon(svg "icons/crew-guard.svg")
+  icon.brand.gmail = icon(svg "icons/brand-gmail.svg")
+  icon.brand.calendar = icon(svg "icons/brand-googlecalendar.svg")
+  icon.brand.uber = icon(svg "icons/brand-uber.svg")
+  icon.brand.netflix = icon(svg "icons/brand-netflix.svg")
+  icon.brand.whatsapp = icon(svg "icons/brand-whatsapp.svg")
+  icon.brand.dhl = icon(svg "icons/brand-dhl.svg")
+  icon.brand.spotify = icon(svg "icons/brand-spotify.svg")
+  icon.brand.airbnb = icon(svg "icons/brand-airbnb.svg")
+  icon.brand.maps = icon(svg "icons/brand-googlemaps.svg")
