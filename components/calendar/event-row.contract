@@ -1,0 +1,30 @@
+use CalEvent from "./types.contract"
+use BrandMark from "../brand-mark.contract"
+use Badge from "../badge.contract"
+use TypeBody, TypeFootnote, TypeMono from "../../design/typography.contract"
+
+fn clock(m: number) -> string:
+  let h = floor(m / 60)
+  let mm = m - h * 60
+  let h12 = h == 0 ? 12 : (h > 12 ? h - 12 : h)
+  `${h12}:${mm < 10 ? "0" : ""}${mm} ${h < 12 ? "am" : "pm"}`
+
+// EventRow: one line of the agenda. Time in mono on the left, a crew rule, then what and where.
+// status: "" | "moved" | "held" | "conflict" says what Penny did to it.
+component EventRow(event: CalEvent, open: action(string)):
+  view:
+    button press=open(event.id) aria-label=`${event.title}, ${clock(event.start)}` display="flex" flex-direction="row" align-items="stretch" gap="space.md" padding-top="space.md" padding-bottom="space.md" background-color="surface.raised" width="100%":
+      column width=64 gap="space.xxs":
+        text clock(event.start) class=TypeMono color="text.primary"
+        text clock(event.end) class=TypeMono color="text.tertiary"
+      view width=3 border-radius="radius.pill" background-color=`crew.${event.crew}.fill`
+      column flex=1 gap="space.xxs" align-items="flex-start":
+        text event.title class=TypeBody font-weight=500 color="text.primary"
+        text event.place class=TypeFootnote color="text.secondary"
+        if event.status == "moved":
+          Badge(label="Moved by Penny", tone="info")
+        elif event.status == "held":
+          Badge(label="Held, not confirmed", tone="caution")
+        elif event.status == "conflict":
+          Badge(label="Clashes", tone="critical", dot=true)
+      BrandMark(brand=event.source, px=28)
