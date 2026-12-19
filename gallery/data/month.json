@@ -1,0 +1,296 @@
+[
+ {
+  "key": "2026-11-30",
+  "weekday": "Mon",
+  "date": 30,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-01",
+  "weekday": "Tue",
+  "date": 1,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-02",
+  "weekday": "Wed",
+  "date": 2,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-03",
+  "weekday": "Thu",
+  "date": 3,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-04",
+  "weekday": "Fri",
+  "date": 4,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-05",
+  "weekday": "Sat",
+  "date": 5,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-06",
+  "weekday": "Sun",
+  "date": 6,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-07",
+  "weekday": "Mon",
+  "date": 7,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-08",
+  "weekday": "Tue",
+  "date": 8,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-09",
+  "weekday": "Wed",
+  "date": 9,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-10",
+  "weekday": "Thu",
+  "date": 10,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-11",
+  "weekday": "Fri",
+  "date": 11,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-12",
+  "weekday": "Sat",
+  "date": 12,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-13",
+  "weekday": "Sun",
+  "date": 13,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-14",
+  "weekday": "Mon",
+  "date": 14,
+  "inMonth": true,
+  "busy": 1
+ },
+ {
+  "key": "2026-12-15",
+  "weekday": "Tue",
+  "date": 15,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-16",
+  "weekday": "Wed",
+  "date": 16,
+  "inMonth": true,
+  "busy": 2
+ },
+ {
+  "key": "2026-12-17",
+  "weekday": "Thu",
+  "date": 17,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-18",
+  "weekday": "Fri",
+  "date": 18,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-19",
+  "weekday": "Sat",
+  "date": 19,
+  "inMonth": true,
+  "busy": 3
+ },
+ {
+  "key": "2026-12-20",
+  "weekday": "Sun",
+  "date": 20,
+  "inMonth": true,
+  "busy": 1
+ },
+ {
+  "key": "2026-12-21",
+  "weekday": "Mon",
+  "date": 21,
+  "inMonth": true,
+  "busy": 2
+ },
+ {
+  "key": "2026-12-22",
+  "weekday": "Tue",
+  "date": 22,
+  "inMonth": true,
+  "busy": 1
+ },
+ {
+  "key": "2026-12-23",
+  "weekday": "Wed",
+  "date": 23,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-24",
+  "weekday": "Thu",
+  "date": 24,
+  "inMonth": true,
+  "busy": 1
+ },
+ {
+  "key": "2026-12-25",
+  "weekday": "Fri",
+  "date": 25,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-26",
+  "weekday": "Sat",
+  "date": 26,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-27",
+  "weekday": "Sun",
+  "date": 27,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-28",
+  "weekday": "Mon",
+  "date": 28,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-29",
+  "weekday": "Tue",
+  "date": 29,
+  "inMonth": true,
+  "busy": 2
+ },
+ {
+  "key": "2026-12-30",
+  "weekday": "Wed",
+  "date": 30,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-31",
+  "weekday": "Thu",
+  "date": 31,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-01",
+  "weekday": "Fri",
+  "date": 1,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-02",
+  "weekday": "Sat",
+  "date": 2,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-03",
+  "weekday": "Sun",
+  "date": 3,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-04",
+  "weekday": "Mon",
+  "date": 4,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-05",
+  "weekday": "Tue",
+  "date": 5,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-06",
+  "weekday": "Wed",
+  "date": 6,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-07",
+  "weekday": "Thu",
+  "date": 7,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-08",
+  "weekday": "Fri",
+  "date": 8,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-09",
+  "weekday": "Sat",
+  "date": 9,
+  "inMonth": false,
+  "busy": 0
+ },
+ {
+  "key": "2027-01-10",
+  "weekday": "Sun",
+  "date": 10,
+  "inMonth": false,
+  "busy": 0
+ }
+]

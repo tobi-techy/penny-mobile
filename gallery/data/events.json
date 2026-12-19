@@ -1,0 +1,52 @@
+[
+ {
+  "id": "e1",
+  "title": "Gym with Dayo",
+  "place": "Body Haven, Ikoyi",
+  "start": 600,
+  "end": 660,
+  "crew": "penny",
+  "source": "calendar",
+  "status": ""
+ },
+ {
+  "id": "e2",
+  "title": "Call with Ryan, Lava VC",
+  "place": "Google Meet",
+  "start": 840,
+  "end": 870,
+  "crew": "mail",
+  "source": "gmail",
+  "status": "moved"
+ },
+ {
+  "id": "e3",
+  "title": "DHL parcel window",
+  "place": "Home, gate",
+  "start": 840,
+  "end": 960,
+  "crew": "errand",
+  "source": "dhl",
+  "status": ""
+ },
+ {
+  "id": "e4",
+  "title": "Ride to Shiro",
+  "place": "Uber Comfort, 6:50 pm",
+  "start": 1130,
+  "end": 1155,
+  "crew": "errand",
+  "source": "uber",
+  "status": "held"
+ },
+ {
+  "id": "e5",
+  "title": "Tolu's birthday dinner",
+  "place": "Shiro, Lekki \u00b7 table for 6",
+  "start": 1170,
+  "end": 1290,
+  "crew": "penny",
+  "source": "maps",
+  "status": ""
+ }
+]

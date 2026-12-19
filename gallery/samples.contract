@@ -1,0 +1,6 @@
+use Day, CalEvent from "../components/calendar/types.contract"
+
+// Sample data for the gallery, Sat 19 Dec 2026.
+data SampleWeek: Day[7] from "./data/week.json"
+data SampleMonth: Day[42] from "./data/month.json"
+data SampleEvents: CalEvent[16] from "./data/events.json"

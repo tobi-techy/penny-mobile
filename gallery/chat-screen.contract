@@ -1,0 +1,40 @@
+use ChatNav from "../components/chat/chat-nav.contract"
+use MessageBubble, Receipt, DayStamp from "../components/chat/message-bubble.contract"
+use PlaceCard from "../components/chat/place-card.contract"
+use AgentStatus from "../components/chat/typing.contract"
+use Suggestions from "../components/chat/suggestions.contract"
+use Composer from "../components/chat/composer.contract"
+use Fact from "../components/cards/types.contract"
+use TaskCard from "../components/cards/task-card.contract"
+
+// ChatScreen: the home of the app. One thread with Penny; work shows up as cards in it.
+component ChatScreen:
+  state draft = ""
+  action edit(v: string):
+    draft = v
+  action send:
+    draft = ""
+  action tap:
+    pass
+  action pick(s: string):
+    pass
+  action openDesign:
+    nav = push(nav, "/design")
+  view:
+    column width="100%" height="100%" background-color="surface.page" padding-top="env(safe-area-inset-top)":
+      column padding-left="space.screen" padding-right="space.screen":
+        ChatNav(search=tap, openPenny=openDesign, openCrew=tap)
+      scroll flex=1 min-height=0:
+        column gap="space.sm" padding-left="space.screen" padding-right="space.screen" padding-bottom="space.xl":
+          DayStamp(label="Today 9:34 AM")
+          MessageBubble(body="Dinner for 6 for Tolu's birthday Saturday, and a gift?", outgoing=true, testId="msg-ask")
+          Receipt(status="Read", time="9:34 AM")
+          MessageBubble(body="Booked for 7:30 on Saturday.")
+          PlaceCard(name="Shiro, Lekki", detail="Open in Maps", image="assets/art/map-sample.png", press=tap)
+          MessageBubble(body="I can get you there too. Uber says leave at 6:50.")
+          TaskCard(crew="errand", brand="uber", tag="Ride", meta="Sat 19 Dec", label="Uber Comfort · home to Shiro, Lekki", hero="6:50 pm", facts=[Fact(label="Arrive by", value="7:25 pm, table at 7:30"), Fact(label="Fare", value="$6.40, same as last time")], actionLabel="Book with Face ID", act=tap, faceId=true, linkLabel="Change pickup", link=tap)
+          MessageBubble(body="Gift for Tolu, who loves coffee: a mug or a bag of fresh beans?")
+          Suggestions(items=["Get the beans", "Show mugs", "Both"], pick=pick)
+          AgentStatus(crew="errand", doing="Errand is holding the table")
+      column padding-left="space.screen" padding-right="space.screen" padding-bottom="calc(env(safe-area-inset-bottom) + 8px)" padding-top="space.sm":
+        Composer(value=draft, edit=edit, send=send, attach=tap)

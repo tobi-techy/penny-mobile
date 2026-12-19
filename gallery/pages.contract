@@ -1,0 +1,236 @@
+use TypeDisplay, TypeTitle, TypeHeading, TypeHeadline, TypeBody, TypeBodyStrong, TypeCallout, TypeSubhead, TypeFootnote, TypeCaption, TypeLabel, TypeMono, TypeNumeral from "../design/typography.contract"
+use Screen, Card from "../components/surface.contract"
+use Button from "../components/button.contract"
+use IconButton from "../components/icon-button.contract"
+use Badge, Tag from "../components/badge.contract"
+use CrewMark from "../components/crew-mark.contract"
+use BrandMark from "../components/brand-mark.contract"
+use ListRow from "../components/list-row.contract"
+use SectionHeader, Eyebrow from "../components/section-header.contract"
+use ProgressBar from "../components/progress.contract"
+use Chip from "../components/chip.contract"
+use MessageBubble, Receipt, DayStamp from "../components/chat/message-bubble.contract"
+use AgentStatus from "../components/chat/typing.contract"
+use PlaceCard from "../components/chat/place-card.contract"
+use Composer from "../components/chat/composer.contract"
+use Suggestions from "../components/chat/suggestions.contract"
+use Day, CalEvent from "../components/calendar/types.contract"
+use WeekStrip from "../components/calendar/week-strip.contract"
+use MonthGrid from "../components/calendar/month-grid.contract"
+use EventRow from "../components/calendar/event-row.contract"
+use DayTimeline from "../components/calendar/day-timeline.contract"
+use Slot, SlotPicker from "../components/calendar/slot-picker.contract"
+use ConflictCard from "../components/calendar/conflict-card.contract"
+use Fact, Step from "../components/cards/types.contract"
+use TaskCard from "../components/cards/task-card.contract"
+use StepTrail from "../components/cards/step-trail.contract"
+use BriefItem, DailyBrief from "../components/cards/daily-brief.contract"
+use SampleWeek, SampleMonth, SampleEvents from "./samples.contract"
+
+// Page: the frame every gallery page shares.
+component Page(title: string, lede: string):
+  slot
+  view:
+    scroll width="100%" height="100%" background-color="surface.page":
+      column class=Screen gap="space.lg" padding-top="space.lg" padding-bottom="space.huge":
+        column gap="space.xs":
+          text title class=TypeTitle role="heading" aria-level=1
+          text lede class=TypeCallout color="text.secondary"
+        children
+
+component DesignIndex:
+  action go_(url: string):
+    nav = push(nav, url)
+  view:
+    Page(title="Penny design system", lede="Tokens, type and the components the app is built from."):
+      column class=Card padding=0 padding-left="space.lg" padding-right="space.lg":
+        button press=go_("/design/foundations") aria-label="Foundations" buttonStyle="plain" testId="to-foundations":
+          ListRow(title="Foundations", detail="Colour, type, space, radius, motion", value="›")
+        button press=go_("/design/primitives") aria-label="Primitives" buttonStyle="plain" testId="to-primitives":
+          ListRow(title="Primitives", detail="Buttons, badges, marks, rows, chips", value="›")
+        button press=go_("/design/chat") aria-label="Chat" buttonStyle="plain" testId="to-chat":
+          ListRow(title="Chat", detail="Bubbles, places, status, composer", value="›")
+        button press=go_("/design/calendar") aria-label="Calendar" buttonStyle="plain" testId="to-calendar":
+          ListRow(title="Calendar", detail="Week, month, agenda, timeline, slots", value="›")
+        button press=go_("/design/cards") aria-label="Task cards" buttonStyle="plain" testId="to-cards":
+          ListRow(title="Task cards", detail="Daily brief, task card, step trail", value="›")
+
+component Swatch(name: string, token: string):
+  view:
+    column gap="space.xs" width=96:
+      view height=56 border-radius="radius.md" background-color=token border-width=1 border-style="solid" border-color="border.hairline"
+      text name class=TypeCaption color="text.secondary"
+
+component FoundationsPage:
+  view:
+    Page(title="Foundations", lede="Every value in the app is a named token in app.forma."):
+      Eyebrow(label="Type · Allo and Geist Mono")
+      column class=Card gap="space.md":
+        text "Display 34" class=TypeDisplay
+        text "Title 26" class=TypeTitle
+        text "Heading 20" class=TypeHeading
+        text "Headline 17" class=TypeHeadline
+        text "Body 16. Penny books the table and tells you when to leave." class=TypeBody
+        text "Callout 15" class=TypeCallout
+        text "Subhead 14" class=TypeSubhead
+        text "Footnote 13" class=TypeFootnote color="text.secondary"
+        text "Caption 12" class=TypeCaption color="text.secondary"
+        text "LABEL 11 MONO" class=TypeLabel color="text.tertiary"
+        text "7:30 pm" class=TypeNumeral
+        text "$64.20 · 2026-12-19" class=TypeMono
+      Eyebrow(label="Crew colour · one hue per agent")
+      row gap="space.md" flex-wrap="wrap":
+        Swatch(name="Penny", token="crew.penny.fill")
+        Swatch(name="Mail", token="crew.mail.fill")
+        Swatch(name="Finance", token="crew.finance.fill")
+        Swatch(name="Errand", token="crew.errand.fill")
+        Swatch(name="Guard", token="crew.guard.fill")
+      Eyebrow(label="Surfaces and text")
+      row gap="space.md" flex-wrap="wrap":
+        Swatch(name="surface.page", token="surface.page")
+        Swatch(name="surface.raised", token="surface.raised")
+        Swatch(name="surface.sunken", token="surface.sunken")
+        Swatch(name="surface.inverse", token="surface.inverse")
+        Swatch(name="text.secondary", token="text.secondary")
+      Eyebrow(label="Status · one colour, one meaning")
+      row gap="space.sm" flex-wrap="wrap":
+        Badge(label="Done", tone="positive", dot=true)
+        Badge(label="Held", tone="caution")
+        Badge(label="Clashes", tone="critical")
+        Badge(label="Moved", tone="info")
+        Badge(label="Draft")
+      Eyebrow(label="Radius")
+      row gap="space.md" flex-wrap="wrap":
+        for r in ["radius.xs", "radius.sm", "radius.md", "radius.lg", "radius.xl"] key=r:
+          column gap="space.xs" align-items="center":
+            view width=56 height=56 border-radius=r background-color="surface.sunken"
+            text r class=TypeCaption color="text.secondary"
+      Eyebrow(label="Space · 4 pt grid")
+      column gap="space.xs":
+        for s in ["space.xs", "space.sm", "space.md", "space.lg", "space.xl", "space.xxl", "space.xxxl"] key=s:
+          row gap="space.md" align-items="center":
+            view height=8 width=s background-color="crew.penny.fill" border-radius="radius.pill"
+            text s class=TypeMono color="text.secondary"
+
+component PrimitivesPage:
+  state chip = "Tonight"
+  action pickChip(c: string):
+    chip = c
+  action tap:
+    pass
+  view:
+    Page(title="Primitives", lede="The small parts. Each names its outcome and says what happens next."):
+      Eyebrow(label="Buttons")
+      column class=Card gap="space.md":
+        Button(label="Send and move call", press=tap)
+        Button(label="Book with Face ID", press=tap, symbol="symbol:sf/faceid")
+        Button(label="Change pickup", press=tap, kind="secondary")
+        row gap="space.sm":
+          Button(label="Edit", press=tap, kind="secondary", size="sm")
+          Button(label="Not now", press=tap, kind="ghost", size="sm")
+          Button(label="Block it", press=tap, kind="destructive", size="sm")
+      Eyebrow(label="Icon buttons")
+      row gap="space.md":
+        IconButton(symbol="symbol:search", label="Search", press=tap)
+        IconButton(symbol="symbol:people", label="Crew", press=tap)
+        IconButton(symbol="symbol:calendar", label="Calendar", press=tap, floating=false)
+        IconButton(symbol="symbol:more", label="More", press=tap, floating=false)
+      Eyebrow(label="Crew marks")
+      row gap="space.md" align-items="center":
+        CrewMark(crew="penny", size="lg")
+        CrewMark(crew="mail", size="lg")
+        CrewMark(crew="finance", size="lg")
+        CrewMark(crew="errand", size="lg")
+        CrewMark(crew="guard", size="lg")
+      Eyebrow(label="Brand marks · real logos, crew badge")
+      row gap="space.lg" align-items="center" flex-wrap="wrap":
+        BrandMark(brand="gmail", crew="mail")
+        BrandMark(brand="calendar", crew="penny")
+        BrandMark(brand="uber", crew="errand")
+        BrandMark(brand="dhl", crew="errand")
+        BrandMark(brand="netflix", crew="finance")
+        BrandMark(brand="whatsapp", crew="penny")
+        BrandMark(brand="spotify")
+        BrandMark(brand="airbnb")
+      Eyebrow(label="Tags")
+      row gap="space.sm" flex-wrap="wrap":
+        Tag(label="Draft", crew="mail")
+        Tag(label="Ride", crew="errand")
+        Tag(label="Price up", crew="finance")
+        Tag(label="Held", crew="guard")
+        Tag(label="Today", crew="penny")
+      Eyebrow(label="Chips")
+      row gap="space.sm" flex-wrap="wrap":
+        for c in ["Tonight", "Tomorrow", "This weekend"] key=c:
+          Chip(label=c, press=pickChip(c), selected=(c == chip))
+      Eyebrow(label="Rows and progress")
+      column class=Card padding-top=0 padding-bottom="space.lg":
+        ListRow(title="Ikeja Electric", detail="Due Mon 21 Dec · found in your mail", value="$64.20", leading="symbol:document")
+        ListRow(title="Netflix Standard", detail="Goes up on 20 Dec, from $7.99", value="$9.99", leading="symbol:play")
+        ProgressBar(fraction=0.64, label="Bills budget", value="$116 of $180 left", crew="finance")
+
+component ChatPage:
+  state draft = ""
+  action edit(v: string):
+    draft = v
+  action send:
+    draft = ""
+  action tap:
+    pass
+  action pick(s: string):
+    pass
+  view:
+    Page(title="Chat", lede="Penny talks like a friend who already did the work."):
+      column gap="space.sm":
+        DayStamp(label="Today 9:34 AM")
+        MessageBubble(body="Dinner for 6 for Tolu's birthday Saturday, and a gift?", outgoing=true)
+        Receipt(status="Read", time="9:34 AM")
+        MessageBubble(body="Booked for 7:30 on Saturday.")
+        PlaceCard(name="Shiro, Lekki", detail="Open in Maps", image="assets/art/map-sample.png", press=tap)
+        MessageBubble(body="Gift ideas for Tolu, who loves coffee: a mug or a bag of fresh beans.")
+        Suggestions(items=["Get the beans", "Show mugs", "Both"], pick=pick)
+        AgentStatus(crew="errand", doing="Errand is holding the table")
+      Composer(value=draft, edit=edit, send=send, attach=tap)
+
+component CalendarPage:
+  state day = "2026-12-19"
+  state slot = "s2"
+  action choose(k: string):
+    day = k
+  action open(id: string):
+    pass
+  action tap:
+    pass
+  action pickSlot(id: string):
+    slot = id
+  view:
+    Page(title="Calendar", lede="Penny keeps the calendar honest: what moved, what is held, what clashes."):
+      Eyebrow(label="Week strip")
+      WeekStrip(days=SampleWeek, selected=day, today="2026-12-19", choose=choose)
+      Eyebrow(label="Agenda · Sat 19 Dec")
+      column class=Card padding-top="space.xs" padding-bottom="space.xs":
+        for e in SampleEvents key=e.id:
+          EventRow(event=e, open=open)
+      Eyebrow(label="Day timeline")
+      column class=Card:
+        DayTimeline(events=SampleEvents, from=9, to=21, now=(14 * 60 + 20), open=open)
+      Eyebrow(label="Penny proposes a time")
+      SlotPicker(question="When should I put the call with Ryan?", slots=[Slot(id="s1", day="Mon 21", time="10:00 am", why="Before your 11:30, 30 min free"), Slot(id="s2", day="Mon 21", time="2:00 pm", why="He suggested afternoons"), Slot(id="s3", day="Tue 22", time="9:30 am", why="Your quietest morning")], chosen=slot, pick=pickSlot, decline=tap)
+      Eyebrow(label="Conflict")
+      ConflictCard(headline="Dinner clashes with the Lava VC call", detail="Both are at 7:30 pm on Sat 19 Dec. The call can move to Mon at 2:00 pm.", fixLabel="Move the call", fix=tap, keep=tap)
+      Eyebrow(label="Month")
+      MonthGrid(title="December 2026", days=SampleMonth, selected=day, today="2026-12-19", choose=choose, previous=tap, next=tap)
+
+component CardsPage:
+  action tap:
+    pass
+  view:
+    Page(title="Task cards", lede="Same anatomy every time: art, tag, what it is, the one thing that matters, two facts, one action."):
+      DailyBrief(date="Sat 19 Dec · 8:00 am", headline="5 done overnight, 2 need you", items=[BriefItem(id="b1", brand="gmail", crew="mail", title="Ryan wants to move the call", detail="Draft reply ready", needsYou=true), BriefItem(id="b2", brand="netflix", crew="finance", title="Netflix goes up on 20 Dec", detail="$7.99 to $9.99", needsYou=true), BriefItem(id="b3", brand="dhl", crew="errand", title="Parcel arrives 2 to 4 pm", detail="Security told at the gate", needsYou=false), BriefItem(id="b4", brand="whatsapp", crew="penny", title="Dinner group told", detail="3 of 4 replied", needsYou=false)], open=tap)
+      TaskCard(crew="mail", brand="gmail", tag="Draft", meta="7:42 am", label="Ryan, Lava VC · wants to move your call", hero="2:00 pm", facts=[Fact(label="Your reply", value="“2 works, same link.”"), Fact(label="Calendar", value="Free at 2, no clash")], actionLabel="Send and move call", act=tap, linkLabel="Edit the reply", link=tap)
+      TaskCard(crew="errand", brand="uber", tag="Ride", meta="Sat 19 Dec", label="Uber Comfort · home to Shiro, Lekki", hero="6:50 pm", facts=[Fact(label="Arrive by", value="7:25 pm, table at 7:30"), Fact(label="Fare", value="$6.40, same as last time")], actionLabel="Book with Face ID", act=tap, faceId=true, linkLabel="Change pickup", link=tap)
+      TaskCard(crew="finance", brand="netflix", tag="Price up", meta="20 Dec", label="Netflix Standard · was $7.99", hero="$9.99", facts=[Fact(label="Watched this month", value="2 hrs, 3 shows"), Fact(label="Cheaper plan", value="Basic, $6.99")], actionLabel="Cancel before 20 Dec", act=tap, linkLabel="Keep it, switch to Basic", link=tap)
+      TaskCard(crew="guard", tag="Held", meta="just now", label="A new app wants access to Gmail", hero="Read your inbox", facts=[Fact(label="Why held", value="First time you've seen it"), Fact(label="It asks for", value="All mail, forever")], actionLabel="Block it", act=tap, filled=false, compactHero=true)
+      Eyebrow(label="Step trail")
+      column class=Card:
+        StepTrail(steps=[Step(id="1", title="Found 6 places with tables", detail="Filtered by your 4.5-star rule", state="done"), Step(id="2", title="Picked Shiro, Lekki", detail="Rooftop, 7:30 pm, Japanese", state="done"), Step(id="3", title="Holding the table", detail="About 1 minute left", state="doing"), Step(id="4", title="Tell the group", detail="Draft ready for WhatsApp", state="todo")])
