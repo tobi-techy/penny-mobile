@@ -1,0 +1,74 @@
+// Penny type ramp. Every text in the app takes one of these styles.
+// Allo carries words; Geist Mono carries numbers, codes, times and tags.
+
+font "Allo":
+  400 = "assets/fonts/Allo-Regular.otf"
+  500 = "assets/fonts/Allo-Medium.otf"
+  600 = "assets/fonts/Allo-SemiBold.otf"
+  700 = "assets/fonts/Allo-Bold.otf"
+
+font "Geist Mono" = "assets/fonts/GeistMono.ttf"
+
+style TypeDisplay:
+  font-family="family.text"  font-weight=600
+  font-size="type.display.size"  line-height="type.display.leading"  letter-spacing="type.display.tracking"
+
+style TypeTitle:
+  font-family="family.text"  font-weight=600
+  font-size="type.title.size"  line-height="type.title.leading"  letter-spacing="type.title.tracking"
+
+style TypeHeading:
+  font-family="family.text"  font-weight=600
+  font-size="type.heading.size"  line-height="type.heading.leading"  letter-spacing="type.heading.tracking"
+
+style TypeHeadline:
+  font-family="family.text"  font-weight=500
+  font-size="type.headline.size"  line-height="type.headline.leading"  letter-spacing="type.headline.tracking"
+
+style TypeBody:
+  font-family="family.text"  font-weight=400
+  font-size="type.body.size"  line-height="type.body.leading"  letter-spacing="type.body.tracking"
+
+style TypeBodyStrong = TypeBody with:
+  font-weight=500
+
+style TypeCallout:
+  font-family="family.text"  font-weight=400
+  font-size="type.callout.size"  line-height="type.callout.leading"  letter-spacing="type.callout.tracking"
+
+style TypeSubhead:
+  font-family="family.text"  font-weight=400
+  font-size="type.subhead.size"  line-height="type.subhead.leading"  letter-spacing="type.subhead.tracking"
+
+style TypeSubheadStrong = TypeSubhead with:
+  font-weight=500
+
+style TypeFootnote:
+  font-family="family.text"  font-weight=400
+  font-size="type.footnote.size"  line-height="type.footnote.leading"  letter-spacing="type.footnote.tracking"
+
+style TypeCaption:
+  font-family="family.text"  font-weight=400
+  font-size="type.caption.size"  line-height="type.caption.leading"  letter-spacing="type.caption.tracking"
+
+style TypeLabel:
+  font-family="family.mono"  font-weight=500
+  font-size="type.label.size"  line-height="type.label.leading"  letter-spacing="type.label.tracking"
+
+// Name: a person, place or item in a row. Cheatsheet: 14/20 Medium, -0.15px.
+style TypeName:
+  font-family="family.text"  font-weight=500
+  font-size="type.subhead.size"  line-height="type.subhead.leading"  letter-spacing="type.subhead.tracking"
+
+// Header: column and section headers. Cheatsheet: 13px Regular, -0.15px.
+style TypeHeader:
+  font-family="family.text"  font-weight=400
+  font-size="type.footnote.size"  line-height="type.footnote.leading"  letter-spacing="type.footnote.tracking"
+
+style TypeMono:
+  font-family="family.mono"  font-weight=400
+  font-size="type.footnote.size"  line-height="type.footnote.leading"
+
+style TypeNumeral:
+  font-family="family.text"  font-weight=500
+  font-size="type.numeral.size"  line-height="type.numeral.leading"  letter-spacing="type.numeral.tracking"

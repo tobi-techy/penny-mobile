@@ -1,0 +1,21 @@
+// Shared surfaces. Screens, cards and sheets read these, so spacing and corners stay in step.
+
+style Screen:
+  background-color="surface.page"  color="text.primary"  font-family="family.text"
+  padding-left="space.screen"  padding-right="space.screen"
+
+style Card:
+  background-color="surface.raised"  border-radius="radius.lg"  padding="space.lg"
+  box-shadow="shadow.card"
+
+style NightCard:
+  background-color="night.surface"  border-radius="radius.xl"  overflow="hidden"
+  box-shadow="0 18px 40px -18px rgb(10 12 16 / 0.45)"
+
+style Hairline:
+  height=1  background-color="border.hairline"
+
+// Glass: Liquid Glass on iOS 26 and macOS 26, a blur elsewhere. For surfaces that float
+// over content (nav, composer, toolbars), never for cards that sit in the flow.
+style Glass:
+  backgroundMaterial="glass"  border-radius="radius.pill"
