@@ -1,11 +1,21 @@
-use IconButton from "../icon-button.contract"
+use TypeSubheadStrong, TypeCaption from "../../design/typography.contract"
 
-// ChatNav: search, Penny in the middle, the crew on the right. Three Liquid Glass buttons
-// in one glass group, floating over the thread.
-component ChatNav(search: action(), openPenny: action(), openCrew: action(), crew: string = "penny"):
+// ChatNav: Penny's own bar. On the left, a glass capsule with Penny's mark, name and what the
+// crew is doing right now; on the right, search and the crew share one glass capsule.
+// Both float over the thread as Liquid Glass and merge as one glass group.
+component ChatNav(search: action(), openPenny: action(), openCrew: action(), crew: string = "penny", status: string = "2 things running"):
   view:
-    row align-items="center" justify-content="space-between" padding-top="space.sm" padding-bottom="space.sm" glassGroup=24:
-      IconButton(symbol="symbol:search", label="Search", press=search)
-      button press=openPenny aria-label="Penny" buttonStyle="glass" width=56 height=56 border-radius="radius.pill" display="flex" align-items="center" justify-content="center":
-        image `symbol:icon.crew.${crew}` width=26 height=26 color=`crew.${crew}.fill` aria-hidden=true
-      IconButton(symbol="symbol:people", label="Your crew", press=openCrew)
+    row align-items="center" justify-content="space-between" padding-top="space.sm" padding-bottom="space.sm" glassGroup=16:
+      button press=openPenny aria-label=`Penny, ${status}` buttonStyle="glass" height=52 border-radius="radius.pill" padding-left=6 padding-right="space.lg" display="flex" flex-direction="row" align-items="center" gap="space.sm":
+        view width=40 height=40 border-radius="radius.pill" background-color=`crew.${crew}.fill` display="flex" align-items="center" justify-content="center" color="crew.mark.ink":
+          image `symbol:icon.crew.${crew}` width=24 height=24 aria-hidden=true
+        column align-items="flex-start":
+          text "Penny" class=TypeSubheadStrong color="text.primary"
+          row align-items="center" gap="space.xs":
+            view width=6 height=6 border-radius="radius.pill" background-color="status.positive"
+            text status class=TypeCaption color="text.secondary"
+      row role="group" height=52 border-radius="radius.pill" padding-left="space.xs" padding-right="space.xs" align-items="center" backgroundMaterial="glass":
+        button press=search aria-label="Search" width=44 height=44 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" color="text.primary":
+          image "symbol:search" width="size.icon.md" height="size.icon.md" aria-hidden=true
+        button press=openCrew aria-label="Your crew" width=44 height=44 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" color="text.primary":
+          image "symbol:people" width="size.icon.md" height="size.icon.md" aria-hidden=true
