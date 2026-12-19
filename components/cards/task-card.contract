@@ -9,7 +9,8 @@ use NightCard from "../surface.contract"
 // Art, tag, what it is, the one thing that matters, two facts, one action.
 // brand puts the real logo of the service in the corner; crew badges it with the agent.
 // When money moves, action is a Face ID button ("Book with Face ID").
-// It sits in the thread like one of Penny's bubbles: left aligned, never full width.
+// It sits in the thread like one of Penny's bubbles: left aligned, narrower than a bubble
+// and taller than wide, never full width.
 
 style NightAction(filled: bool):
   height="size.control.md"  border-radius="radius.pill"  width="100%"
@@ -24,15 +25,15 @@ component TaskCard(crew: string, brand: string = "", tag: string, meta: string, 
   action none_:
     pass
   view:
-    column class=NightCard testId=testId width="78%" max-width=300 align-self="flex-start":
-      view position="relative" height=64:
-        image `assets/art/dots-${crew}.png` width="100%" height=64 object-fit="cover" alt=""
+    column class=NightCard testId=testId width="66%" max-width=256 align-self="flex-start":
+      view position="relative" height=92:
+        image `assets/art/dots-${crew}.png` width="100%" height=92 object-fit="cover" alt=""
         view position="absolute" left=14 top=12:
           if brand != "":
             BrandMark(brand=brand, px=30, crew=crew)
           else:
             CrewMark(crew=crew, size="sm")
-      column padding-left=16 padding-right=16 padding-bottom=14 padding-top=2:
+      column padding-left=16 padding-right=16 padding-bottom=16 padding-top=4:
         row justify-content="space-between" align-items="center":
           text tag.toUpperCase() class=TypeLabel color=`crew.${crew}.fill` padding-left="space.sm" padding-right="space.sm" padding-top=5 padding-bottom=5 border-radius="radius.xs" background-color="#ffffff12"
           text meta class=TypeMono color="night.muted"
