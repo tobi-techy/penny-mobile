@@ -55,6 +55,16 @@ style TypeLabel:
   font-family="family.mono"  font-weight=500
   font-size="type.label.size"  line-height="type.label.leading"  letter-spacing="type.label.tracking"
 
+// Name: a person, place or item in a row. Cheatsheet: 14/20 Medium, -0.15px.
+style TypeName:
+  font-family="family.text"  font-weight=500
+  font-size="type.subhead.size"  line-height="type.subhead.leading"  letter-spacing="type.subhead.tracking"
+
+// Header: column and section headers. Cheatsheet: 13px Regular, -0.15px.
+style TypeHeader:
+  font-family="family.text"  font-weight=400
+  font-size="type.footnote.size"  line-height="type.footnote.leading"  letter-spacing="type.footnote.tracking"
+
 style TypeMono:
   font-family="family.mono"  font-weight=400
   font-size="type.footnote.size"  line-height="type.footnote.leading"
