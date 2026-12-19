@@ -1,0 +1,13 @@
+// A label and its value on a card ("Arrive by", "7:25 pm").
+type Fact = {
+  label: string,
+  value: string,
+}
+
+// One step of the work an agent did, in order. state: "done" | "doing" | "todo".
+type Step = {
+  id: string,
+  title: string,
+  detail: string,
+  state: string,
+}

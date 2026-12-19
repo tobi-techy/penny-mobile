@@ -1,0 +1,19 @@
+use Step from "./types.contract"
+use TypeSubheadStrong, TypeFootnote from "../../design/typography.contract"
+
+// StepTrail: the agent's work as a checklist you can read back. Done, doing, still to do.
+component StepTrail(steps: Step[8]):
+  view:
+    column:
+      for s in steps key=s.id:
+        row gap="space.md" align-items="stretch":
+          column align-items="center" width=20:
+            view width=20 height=20 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" background-color=(s.state == "done" ? "status.positive" : (s.state == "doing" ? "crew.penny.tint" : "surface.sunken")) color="text.inverse":
+              if s.state == "done":
+                image "symbol:checkmark" width=11 height=11 aria-hidden=true
+              elif s.state == "doing":
+                view width=8 height=8 border-radius="radius.pill" background-color="crew.penny.fill"
+            view flex=1 width=2 min-height=12 background-color="border.hairline"
+          column flex=1 gap="space.xxs" padding-bottom="space.lg":
+            text s.title class=TypeSubheadStrong color=(s.state == "todo" ? "text.tertiary" : "text.primary")
+            text s.detail class=TypeFootnote color="text.secondary"

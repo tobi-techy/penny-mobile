@@ -1,0 +1,19 @@
+// Penny. The first route is the chat; /design is the living gallery of the design system.
+use ChatScreen from "./gallery/chat-screen.contract"
+use DesignIndex, FoundationsPage, PrimitivesPage, ChatPage, CalendarPage, CardsPage from "./gallery/pages.contract"
+
+routes nav:
+  chat "/" ChatScreen:
+    design "/design" DesignIndex:
+      foundations "/design/foundations" FoundationsPage
+      primitives "/design/primitives" PrimitivesPage
+      chatparts "/design/chat" ChatPage
+      calendar "/design/calendar" CalendarPage
+      cards "/design/cards" CardsPage
+
+component App:
+  action follow(url: string):
+    nav = go(nav, url)
+  view:
+    main navigationKey=`${top(nav).id}` navigate=follow width="100%" height="100%" background-color="surface.page" font-family="family.text" color="text.primary":
+      outlet

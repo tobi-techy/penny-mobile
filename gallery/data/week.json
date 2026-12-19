@@ -1,0 +1,51 @@
+[
+ {
+  "key": "2026-12-14",
+  "weekday": "Mon",
+  "date": 14,
+  "inMonth": true,
+  "busy": 1
+ },
+ {
+  "key": "2026-12-15",
+  "weekday": "Tue",
+  "date": 15,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-16",
+  "weekday": "Wed",
+  "date": 16,
+  "inMonth": true,
+  "busy": 2
+ },
+ {
+  "key": "2026-12-17",
+  "weekday": "Thu",
+  "date": 17,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-18",
+  "weekday": "Fri",
+  "date": 18,
+  "inMonth": true,
+  "busy": 0
+ },
+ {
+  "key": "2026-12-19",
+  "weekday": "Sat",
+  "date": 19,
+  "inMonth": true,
+  "busy": 3
+ },
+ {
+  "key": "2026-12-20",
+  "weekday": "Sun",
+  "date": 20,
+  "inMonth": true,
+  "busy": 1
+ }
+]
