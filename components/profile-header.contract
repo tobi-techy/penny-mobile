@@ -1,0 +1,13 @@
+use CrewMark from "./crew-mark.contract"
+use IconButton from "./icon-button.contract"
+use TypeTitle from "../design/typography.contract"
+
+// ProfileHeader: the big round mark, the name, and a close or back button floating at the top.
+component ProfileHeader(name: string, crew: string = "penny", close: action()):
+  view:
+    column align-items="center" gap="space.lg" padding-top="space.sm" padding-bottom="space.xl" position="relative" width="100%":
+      view position="absolute" left=0 top=0:
+        IconButton(symbol="symbol:close", label="Close", press=close)
+      view width=96 height=96 border-radius="radius.pill" background-color="control.floating.fill" box-shadow="shadow.float" display="flex" align-items="center" justify-content="center":
+        CrewMark(crew=crew, size="lg")
+      text name class=TypeTitle color="text.primary"

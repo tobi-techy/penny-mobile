@@ -1,0 +1,27 @@
+use TypeName, TypeCallout from "../design/typography.contract"
+
+// GroupedList: white rounded group on the warm page, rows split by hairlines.
+// The settings, connectors and profile screens are built from it.
+component GroupedList:
+  slot
+  view:
+    column background-color="surface.raised" border-radius="radius.xl" border-width=1 border-style="solid" border-color="border.hairline" padding-left="space.xl" padding-right="space.xl" overflow="hidden":
+      children
+
+// SettingsRow: line icon, label, the current value, a chevron. Tapping goes one level deeper.
+component SettingsRow(symbol: string, label: string, value: string = "", press: action(), last: bool = false, testId: string = ""):
+  view:
+    button press=press aria-label=label testId=testId buttonStyle="plain" width="100%" display="flex" flex-direction="row" align-items="center" gap="space.lg" min-height="size.row" border-bottom-width=(last ? 0 : 1) border-bottom-style="solid" border-bottom-color="border.hairline" color="text.primary":
+      image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+      text label class=TypeName flex=1 text-align="left"
+      if value != "":
+        text value class=TypeCallout color="text.secondary"
+      image "symbol:forward-chevron" width=12 height=12 color="text.tertiary" aria-hidden=true
+
+// ToggleRow: the same row with a switch instead of a chevron.
+component ToggleRow(symbol: string, label: string, on: bool, change: action(bool), last: bool = false, testId: string = ""):
+  view:
+    row align-items="center" gap="space.lg" min-height="size.row" border-bottom-width=(last ? 0 : 1) border-bottom-style="solid" border-bottom-color="border.hairline" color="text.primary":
+      image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+      text label class=TypeName flex=1
+      input type="checkbox" switch checked=on change=change aria-label=label testId=testId accent-color="control.toggle.on"

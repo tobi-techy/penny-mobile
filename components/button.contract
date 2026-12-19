@@ -1,0 +1,22 @@
+use TypeName from "../design/typography.contract"
+
+// Button. kind: "primary" | "secondary" | "ghost" | "destructive"; size: "sm" | "md" | "lg".
+// Name the outcome in the label ("Send and move call"), never "OK".
+
+style ButtonFrame(kind: string, size: string):
+  display="flex"  flex-direction="row"  align-items="center"  justify-content="center"
+  gap="space.sm"  border-radius="radius.control"
+  height=(size == "sm" ? "size.control.sm" : (size == "lg" ? "size.control.lg" : "size.control.md"))
+  padding-left="space.md"
+  padding-right="space.md"
+  background-color=(kind == "primary" ? "control.primary.fill" : (kind == "ghost" ? "surface.page" : "control.secondary.fill"))
+  color=(kind == "primary" ? "control.primary.ink" : (kind == "destructive" ? "control.destructive.ink" : "control.secondary.ink"))
+  :active:
+    opacity=0.72
+
+component Button(label: string, press: action(), kind: string = "primary", size: string = "md", symbol: string = "", testId: string = ""):
+  view:
+    button press=press aria-label=label testId=testId style=[ButtonFrame(kind, size)]:
+      if symbol != "":
+        image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+      text label class=TypeName

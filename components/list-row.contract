@@ -1,0 +1,22 @@
+use TypeBody, TypeFootnote, TypeMono, TypeName, TypeHeader from "../design/typography.contract"
+
+// ListRow: 80px row, #F3F4F6 divider (cheatsheet). Title, a quiet detail line, and the value or next step on the right.
+component ListRow(title: string, detail: string = "", value: string = "", leading: string = "", testId: string = ""):
+  view:
+    row align-items="center" gap="space.md" min-height="size.row" border-bottom-width=1 border-bottom-style="solid" border-bottom-color="border.hairline" testId=testId:
+      if leading != "":
+        view width="size.avatar.md" height="size.avatar.md" border-radius="radius.sm" background-color="surface.sunken" display="flex" align-items="center" justify-content="center" color="text.primary":
+          image leading width="size.icon.md" height="size.icon.md" aria-hidden=true
+      column flex=1 gap="space.xxs":
+        text title class=TypeName color="text.primary"
+        if detail != "":
+          text detail class=TypeHeader color="text.secondary"
+      if value != "":
+        text value class=TypeMono color="text.primary"
+
+// FactRow: a label and its value on one hairline row, used inside cards.
+component FactRow(label: string, value: string, night: bool = false):
+  view:
+    row justify-content="space-between" gap="space.md" padding-top="space.md" padding-bottom="space.md" border-top-width=1 border-top-style="solid" border-top-color=(night ? "night.line" : "border.hairline"):
+      text label class=TypeFootnote color=(night ? "night.muted" : "text.secondary")
+      text value class=TypeFootnote font-weight=500 color=(night ? "night.text" : "text.primary") text-align="right"
