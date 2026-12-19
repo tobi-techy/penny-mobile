@@ -1,0 +1,23 @@
+use Day from "./types.contract"
+use TypeLabel, TypeSubhead, TypeHeadline from "../../design/typography.contract"
+use IconButton from "../icon-button.contract"
+
+// MonthGrid: the month at a glance. 6 rows of 7; busy days carry a crew dot.
+component MonthGrid(title: string, days: Day[42], selected: string, today: string, choose: action(string), previous: action(), next: action()):
+  view:
+    column gap="space.md" background-color="surface.raised" border-radius="radius.lg" padding="space.lg" box-shadow="shadow.card":
+      row align-items="center" justify-content="space-between":
+        text title class=TypeHeadline color="text.primary"
+        row gap="space.sm":
+          IconButton(symbol="symbol:back", label="Previous month", press=previous, floating=false)
+          IconButton(symbol="symbol:forward", label="Next month", press=next, floating=false)
+      row justify-content="space-between":
+        for w in ["M", "T", "W", "T ", "F", "S", "S "] key=w:
+          text w.trim() class=TypeLabel color="text.tertiary" width=40 text-align="center"
+      column gap="space.xs" role="grid":
+        for r in range(6) key=r:
+          row justify-content="space-between":
+            for d in days.slice(r * 7, r * 7 + 7) key=d.key:
+              button press=choose(d.key) aria-label=d.key aria-selected=(d.key == selected) width=40 height=44 border-radius="radius.sm" display="flex" flex-direction="column" align-items="center" justify-content="center" gap=3 background-color=(d.key == selected ? "control.primary.fill" : "surface.raised") color=(d.key == selected ? "control.primary.ink" : (d.inMonth ? "text.primary" : "text.tertiary")):
+                text `${d.date}` class=TypeSubhead font-weight=(d.key == today ? 600 : 400)
+                view width=4 height=4 border-radius="radius.pill" background-color="crew.penny.fill" opacity=(d.busy > 0 ? 1 : 0)

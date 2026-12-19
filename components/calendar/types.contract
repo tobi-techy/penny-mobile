@@ -1,0 +1,23 @@
+// Calendar data shapes shared by every calendar component.
+
+// A day in a strip or grid. key is the ISO day ("2026-12-19").
+type Day = {
+  key: string,
+  weekday: string,
+  date: number,
+  inMonth: bool,
+  busy: number,
+}
+
+// An event on the day. start and end are minutes from midnight, so layout needs no clock.
+// crew says which agent made or owns it; source is the brand it lives in ("calendar", "gmail").
+type CalEvent = {
+  id: string,
+  title: string,
+  place: string,
+  start: number,
+  end: number,
+  crew: string,
+  source: string,
+  status: string,
+}
