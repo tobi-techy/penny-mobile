@@ -1,0 +1,12 @@
+use TypeFootnote, TypeMono from "../design/typography.contract"
+
+// ProgressBar: a fraction 0..1 with the numbers that give it meaning ("$116 of $180 left").
+component ProgressBar(fraction: number, label: string = "", value: string = "", crew: string = "penny", night: bool = false):
+  view:
+    column gap="space.sm":
+      if label != "" || value != "":
+        row justify-content="space-between":
+          text label class=TypeFootnote color=(night ? "night.muted" : "text.secondary")
+          text value class=TypeMono color=(night ? "night.text" : "text.primary")
+      view height=4 border-radius="radius.pill" background-color=(night ? "night.line" : "surface.sunken") overflow="hidden":
+        view height="100%" width=`${round(max(0, min(1, fraction)) * 100)}%` border-radius="radius.pill" background-color=`crew.${crew}.fill`

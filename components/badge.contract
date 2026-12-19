@@ -1,0 +1,27 @@
+use TypeCaption, TypeLabel from "../design/typography.contract"
+
+// Badge: a status in words. tone: "neutral" | "positive" | "caution" | "critical" | "info".
+style BadgeFrame(tone: string):
+  display="flex"  flex-direction="row"  align-items="center"  gap="space.xs"
+  height=24  padding-left="space.sm"  padding-right="space.sm"  border-radius="radius.xs"
+  background-color=(tone == "positive" ? "status.positive.tint" : (tone == "caution" ? "status.caution.tint" : (tone == "critical" ? "status.critical.tint" : (tone == "info" ? "status.info.tint" : "surface.sunken"))))
+  color=(tone == "positive" ? "status.positive" : (tone == "caution" ? "status.caution" : (tone == "critical" ? "status.critical" : (tone == "info" ? "status.info" : "text.secondary"))))
+
+component Badge(label: string, tone: string = "neutral", dot: bool = false):
+  view:
+    row style=[BadgeFrame(tone)]:
+      if dot:
+        view width=6 height=6 border-radius="radius.pill" background-color="currentColor"
+      text label class=TypeCaption font-weight=500
+
+// Tag: the mono label at the top of a card ("DRAFT", "RIDE"), tinted by crew.
+style TagFrame(crew: string):
+  height=22  padding-left="space.sm"  padding-right="space.sm"  border-radius="radius.xs"
+  display="flex"  align-items="center"
+  background-color=(crew == "mail" ? "crew.mail.tint" : (crew == "finance" ? "crew.finance.tint" : (crew == "errand" ? "crew.errand.tint" : (crew == "guard" ? "crew.guard.tint" : "crew.penny.tint"))))
+  color=(crew == "mail" ? "crew.mail.ink" : (crew == "finance" ? "crew.finance.ink" : (crew == "errand" ? "crew.errand.ink" : (crew == "guard" ? "crew.guard.ink" : "crew.penny.ink"))))
+
+component Tag(label: string, crew: string = "penny"):
+  view:
+    row style=[TagFrame(crew)]:
+      text label.toUpperCase() class=TypeLabel

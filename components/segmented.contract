@@ -1,0 +1,9 @@
+use TypeSubhead from "../design/typography.contract"
+
+// SegmentedTabs: a row of words; the chosen one sits in a soft white pill.
+component SegmentedTabs(items: string[6], selected: string, choose: action(string)):
+  view:
+    row role="tablist" gap="space.xs" align-items="center":
+      for it in items key=it:
+        button press=choose(it) role="tab" aria-selected=(it == selected) aria-label=it height="size.control.sm" padding-left="space.md" padding-right="space.md" border-radius="radius.pill" background-color=(it == selected ? "surface.raised" : "surface.page") border-width=1 border-style="solid" border-color=(it == selected ? "border.hairline" : "surface.page") color=(it == selected ? "text.primary" : "text.secondary"):
+          text it class=TypeSubhead font-weight=(it == selected ? 600 : 400)

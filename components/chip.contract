@@ -1,0 +1,16 @@
+use TypeSubhead from "../design/typography.contract"
+
+// Chip: a quick reply or filter. Selected chips invert.
+style ChipFrame(selected: bool):
+  height="size.control.sm"  padding-left="space.md"  padding-right="space.md"  border-radius="radius.pill"
+  display="flex"  flex-direction="row"  align-items="center"  gap="space.xs"
+  background-color=(selected ? "control.primary.fill" : "surface.raised")
+  color=(selected ? "control.primary.ink" : "text.primary")
+  border-width=1  border-style="solid"  border-color=(selected ? "control.primary.fill" : "border.hairline")
+
+component Chip(label: string, press: action(), selected: bool = false, symbol: string = ""):
+  view:
+    button press=press aria-label=label aria-pressed=selected style=[ChipFrame(selected)]:
+      if symbol != "":
+        image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+      text label class=TypeSubhead

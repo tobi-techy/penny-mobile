@@ -1,0 +1,17 @@
+use TypeHeadline, TypeSubhead, TypeLabel from "../design/typography.contract"
+
+// SectionHeader: a sentence-led title with an optional action on the right.
+component SectionHeader(title: string, actionLabel: string = "", press: action() = noop):
+  action noop:
+    pass
+  view:
+    row align-items="baseline" justify-content="space-between" padding-top="space.xl" padding-bottom="space.sm":
+      text title class=TypeHeadline color="text.primary"
+      if actionLabel != "":
+        button press=press aria-label=actionLabel buttonStyle="plain":
+          text actionLabel class=TypeSubhead color="text.link"
+
+// Eyebrow: the mono kicker above a group ("TODAY · 3 THINGS").
+component Eyebrow(label: string):
+  view:
+    text label.toUpperCase() class=TypeLabel color="text.tertiary"

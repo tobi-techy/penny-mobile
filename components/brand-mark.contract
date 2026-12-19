@@ -1,0 +1,19 @@
+use CrewMark from "./crew-mark.contract"
+
+// BrandMark: the real logo of the service a task runs in, as an app-icon tile.
+// brand: "gmail" | "calendar" | "uber" | "netflix" | "whatsapp" | "dhl" | "spotify" | "airbnb" | "maps".
+// An optional crew badge in the corner says which agent is acting there.
+
+style BrandTile(brand: string, px: number):
+  width=px  height=px  border-radius=(px * 0.26)  display="flex"  align-items="center"  justify-content="center"
+  background-color=`brand.${brand}.tile`  color=`brand.${brand}.glyph`
+  box-shadow="0 0 0 1px rgb(0 0 0 / 0.06)"
+
+component BrandMark(brand: string, px: number = 38, crew: string = ""):
+  view:
+    view position="relative" width=px height=px:
+      view style=[BrandTile(brand, px)] aria-label=brand:
+        image `symbol:icon.brand.${brand}` width=(px * 0.56) height=(px * 0.56) aria-hidden=true
+      if crew != "":
+        view position="absolute" right=-4 bottom=-4 border-radius="radius.pill" border-width=2 border-style="solid" border-color="surface.raised":
+          CrewMark(crew=crew, size="xs")

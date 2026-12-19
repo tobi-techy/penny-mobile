@@ -1,0 +1,14 @@
+// CrewMark: the agent's mascot on its own colour. crew: "penny" | "mail" | "finance" | "errand" | "guard".
+// size: "xs" | "sm" | "md" | "lg".
+
+style CrewMarkFrame(crew: string, size: string):
+  width=(size == "xs" ? "size.avatar.xs" : (size == "sm" ? "size.avatar.sm" : (size == "lg" ? "size.avatar.lg" : "size.avatar.md")))
+  height=(size == "xs" ? "size.avatar.xs" : (size == "sm" ? "size.avatar.sm" : (size == "lg" ? "size.avatar.lg" : "size.avatar.md")))
+  border-radius="radius.pill"  display="flex"  align-items="center"  justify-content="center"
+  background-color=(crew == "mail" ? "crew.mail.fill" : (crew == "finance" ? "crew.finance.fill" : (crew == "errand" ? "crew.errand.fill" : (crew == "guard" ? "crew.guard.fill" : "crew.penny.fill"))))
+  color="crew.mark.ink"
+
+component CrewMark(crew: string = "penny", size: string = "md"):
+  view:
+    view style=[CrewMarkFrame(crew, size)] aria-label=`${crew}`:
+      image `symbol:icon.crew.${crew}` width="62%" height="62%" aria-hidden=true
