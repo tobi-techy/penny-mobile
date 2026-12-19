@@ -1,0 +1,8 @@
+use Chip from "../chip.contract"
+
+// Suggestions: two or three next steps Penny offers under its reply.
+component Suggestions(items: string[4], pick: action(string)):
+  view:
+    row gap="space.sm" flex-wrap="wrap":
+      for s in items key=s:
+        Chip(label=s, press=pick(s))

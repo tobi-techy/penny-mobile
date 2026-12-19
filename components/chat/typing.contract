@@ -1,0 +1,13 @@
+use CrewMark from "../crew-mark.contract"
+use TypeFootnote from "../../design/typography.contract"
+
+// AgentStatus: what an agent is doing right now, in words ("Errand is holding a table").
+// Shown under Penny's last bubble while work runs; it replaces a bare spinner.
+component AgentStatus(crew: string, doing: string):
+  view:
+    row align-items="center" gap="space.sm" padding-left="space.xs":
+      CrewMark(crew=crew, size="xs")
+      text doing class=TypeFootnote color="text.secondary"
+      row gap=3:
+        for i in range(3) key=i:
+          view width=5 height=5 border-radius="radius.pill" background-color="text.tertiary" opacity=(0.35 + i * 0.25)

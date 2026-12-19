@@ -1,0 +1,29 @@
+use TypeBody, TypeCaption from "../../design/typography.contract"
+
+// MessageBubble: one line of the conversation. The person's words sit right on ink;
+// Penny's sit left on a soft grey. No tails: the side and the colour say who spoke.
+
+style BubbleFrame(outgoing: bool):
+  max-width="78%"  padding-top=10  padding-bottom=10  padding-left=14  padding-right=14
+  border-radius="radius.bubble"
+  background-color=(outgoing ? "bubble.outgoing.fill" : "bubble.incoming.fill")
+  color=(outgoing ? "bubble.outgoing.ink" : "bubble.incoming.ink")
+
+component MessageBubble(body: string, outgoing: bool = false, testId: string = ""):
+  view:
+    row justify-content=(outgoing ? "flex-end" : "flex-start") testId=testId:
+      view style=[BubbleFrame(outgoing)]:
+        text body class=TypeBody
+
+// Receipt: "Read 9:34 AM" under the person's last message.
+component Receipt(status: string, time: string):
+  view:
+    row justify-content="flex-end" gap="space.xs" padding-right="space.xs":
+      text status class=TypeCaption font-weight=500 color="text.secondary"
+      text time class=TypeCaption color="text.tertiary"
+
+// DayStamp: the centred time that opens a run of messages.
+component DayStamp(label: string):
+  view:
+    row justify-content="center" padding-top="space.sm" padding-bottom="space.sm":
+      text label class=TypeCaption color="text.tertiary"

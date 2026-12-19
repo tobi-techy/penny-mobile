@@ -1,0 +1,17 @@
+use TypeBody from "../../design/typography.contract"
+
+// Composer: a Liquid Glass capsule at the bottom, the one place the person talks to Penny. Attach on the left, voice or send on the right.
+component Composer(value: string, edit: action(string), send: action(), attach: action(), placeholder: string = "Message"):
+  view:
+    row align-items="center" gap="space.sm" min-height="size.control.md" padding-left="space.xs" padding-right="space.xs" border-radius="radius.pill" backgroundMaterial="glass":
+      button press=attach aria-label="Attach" width=36 height=36 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" color="text.primary":
+        image "symbol:add" width="size.icon.md" height="size.icon.md" aria-hidden=true
+      input value=value input=edit placeholder=placeholder aria-label="Message" enterkeyhint="send" submit=send flex=1 class=TypeBody color="text.primary" border-width=0:
+        ::placeholder:
+          color="text.tertiary"
+      if value == "":
+        button press=send aria-label="Speak" width=36 height=36 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" color="text.secondary":
+          image "symbol:microphone" width="size.icon.md" height="size.icon.md" aria-hidden=true
+      else:
+        button press=send aria-label="Send" width=32 height=32 border-radius="radius.pill" display="flex" align-items="center" justify-content="center" background-color="control.primary.fill" color="control.primary.ink":
+          image "symbol:send" width="size.icon.sm" height="size.icon.sm" aria-hidden=true

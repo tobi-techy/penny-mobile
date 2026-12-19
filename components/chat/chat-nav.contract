@@ -1,0 +1,11 @@
+use IconButton from "../icon-button.contract"
+
+// ChatNav: search, Penny in the middle, the crew on the right. Three Liquid Glass buttons
+// in one glass group, floating over the thread.
+component ChatNav(search: action(), openPenny: action(), openCrew: action(), crew: string = "penny"):
+  view:
+    row align-items="center" justify-content="space-between" padding-top="space.sm" padding-bottom="space.sm" glassGroup=24:
+      IconButton(symbol="symbol:search", label="Search", press=search)
+      button press=openPenny aria-label="Penny" buttonStyle="glass" width=56 height=56 border-radius="radius.pill" display="flex" align-items="center" justify-content="center":
+        image `symbol:icon.crew.${crew}` width=26 height=26 color=`crew.${crew}.fill` aria-hidden=true
+      IconButton(symbol="symbol:people", label="Your crew", press=openCrew)
