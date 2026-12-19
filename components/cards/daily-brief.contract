@@ -1,0 +1,36 @@
+use CrewMark from "../crew-mark.contract"
+use BrandMark from "../brand-mark.contract"
+use Button from "../button.contract"
+use TypeLabel, TypeTitle, TypeFootnote, TypeSubhead from "../../design/typography.contract"
+
+// BriefItem: one thing Penny handled or needs, with the brand it happened in.
+type BriefItem = {
+  id: string,
+  brand: string,
+  crew: string,
+  title: string,
+  detail: string,
+  needsYou: bool,
+}
+
+// DailyBrief: the morning card. A sentence that leads ("5 done overnight, 2 need you"),
+// then the items, needs-you first.
+component DailyBrief(date: string, headline: string, items: BriefItem[6], open: action(), testId: string = ""):
+  view:
+    column background-color="surface.raised" border-radius="radius.xl" box-shadow="shadow.card" overflow="hidden" testId=testId:
+      column padding="space.xl" gap="space.sm" background-color="crew.penny.fill" color="#ffffff":
+        row justify-content="space-between" align-items="center":
+          text date.toUpperCase() class=TypeLabel opacity=0.85
+          CrewMark(crew="penny", size="sm")
+        text headline class=TypeTitle
+      column padding-left="space.xl" padding-right="space.xl" padding-top="space.sm" padding-bottom="space.lg":
+        for it in sortBy(items, i => i.needsYou ? 0 : 1) key=it.id:
+          row gap="space.md" align-items="center" padding-top="space.md" padding-bottom="space.md" border-bottom-width=1 border-bottom-style="solid" border-bottom-color="border.hairline":
+            BrandMark(brand=it.brand, px=30, crew=it.crew)
+            column flex=1 gap="space.xxs":
+              text it.title class=TypeSubhead font-weight=500 color="text.primary"
+              text it.detail class=TypeFootnote color="text.secondary"
+            if it.needsYou:
+              text "Needs you" class=TypeFootnote font-weight=500 color="crew.penny.ink" background-color="crew.penny.tint" padding-left="space.sm" padding-right="space.sm" padding-top=3 padding-bottom=3 border-radius="radius.xs"
+        view height="space.lg"
+        Button(label="Open my day", press=open)

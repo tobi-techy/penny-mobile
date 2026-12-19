@@ -1,0 +1,49 @@
+use Fact from "./types.contract"
+use BrandMark from "../brand-mark.contract"
+use CrewMark from "../crew-mark.contract"
+use FactRow from "../list-row.contract"
+use TypeLabel, TypeMono, TypeSubhead, TypeNumeral, TypeTitle, TypeCallout, TypeFootnote from "../../design/typography.contract"
+use NightCard from "../surface.contract"
+
+// TaskCard: the shape every agent result takes in the thread.
+// Art, tag, what it is, the one thing that matters, two facts, one action.
+// brand puts the real logo of the service in the corner; crew badges it with the agent.
+// When money moves, action is a Face ID button ("Book with Face ID").
+
+style NightAction(filled: bool):
+  height=50  border-radius="radius.pill"  width="100%"
+  display="flex"  flex-direction="row"  align-items="center"  justify-content="center"  gap="space.sm"
+  background-color=(filled ? "night.action.fill" : "night.surface")
+  color=(filled ? "night.action.ink" : "night.text")
+  border-width=1  border-style="solid"  border-color=(filled ? "night.action.fill" : "#3a3e49")
+  :active:
+    opacity=0.8
+
+component TaskCard(crew: string, brand: string = "", tag: string, meta: string, label: string, hero: string, facts: Fact[3], actionLabel: string, act: action(), faceId: bool = false, linkLabel: string = "", link: action() = none_, filled: bool = true, compactHero: bool = false, testId: string = ""):
+  action none_:
+    pass
+  view:
+    column class=NightCard testId=testId:
+      view position="relative" height=118:
+        image `assets/art/dots-${crew}.png` width="100%" height=118 object-fit="cover" alt=""
+        view position="absolute" left=18 top=18:
+          if brand != "":
+            BrandMark(brand=brand, px=38, crew=crew)
+          else:
+            CrewMark(crew=crew, size="md")
+      column padding-left=22 padding-right=22 padding-bottom=18 padding-top=4:
+        row justify-content="space-between" align-items="center":
+          text tag.toUpperCase() class=TypeLabel color=`crew.${crew}.fill` padding-left="space.sm" padding-right="space.sm" padding-top=5 padding-bottom=5 border-radius="radius.xs" background-color="#ffffff12"
+          text meta class=TypeMono color="night.muted"
+        text label class=TypeSubhead color="night.muted" margin-top=18
+        text hero class=(compactHero ? TypeTitle : TypeNumeral) color="night.text" margin-top=4 margin-bottom=14
+        column margin-bottom=16:
+          for f in facts key=f.label:
+            FactRow(label=f.label, value=f.value, night=true)
+        button press=act aria-label=actionLabel style=[NightAction(filled)]:
+          if faceId:
+            image "symbol:sf/faceid" width=18 height=18 aria-hidden=true
+          text actionLabel class=TypeCallout font-weight=500
+        if linkLabel != "":
+          button press=link aria-label=linkLabel buttonStyle="plain" margin-top=14 align-self="center":
+            text `${linkLabel} ›` class=TypeFootnote color="night.muted"
