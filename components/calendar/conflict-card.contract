@@ -1,0 +1,15 @@
+use TypeBody, TypeFootnote from "../../design/typography.contract"
+use Button from "../button.contract"
+
+// ConflictCard: two things want the same hour. Penny says which and offers the fix it would make.
+component ConflictCard(headline: string, detail: string, fixLabel: string, fix: action(), keep: action()):
+  view:
+    column gap="space.md" padding="space.lg" border-radius="radius.lg" background-color="status.critical.tint":
+      row gap="space.sm" align-items="flex-start" color="status.critical":
+        image "symbol:alert" width="size.icon.md" height="size.icon.md" aria-hidden=true
+        column flex=1 gap="space.xxs":
+          text headline class=TypeBody font-weight=500 color="text.primary"
+          text detail class=TypeFootnote color="text.secondary"
+      row gap="space.sm":
+        Button(label=fixLabel, press=fix, size="sm")
+        Button(label="Keep both", press=keep, kind="ghost", size="sm")

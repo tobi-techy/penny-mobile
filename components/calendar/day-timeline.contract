@@ -1,0 +1,20 @@
+use CalEvent from "./types.contract"
+use TypeLabel, TypeSubheadStrong, TypeCaption from "../../design/typography.contract"
+
+// DayTimeline: the day as hours. Events sit where they happen, tinted by crew.
+// from and to are hours (8 to 20). One hour is 56 pt tall.
+component DayTimeline(events: CalEvent[16], from: number = 8, to: number = 20, now: number = 0, open: action(string)):
+  view:
+    view position="relative" height=((to - from) * 56) width="100%":
+      for h in range(to - from) key=h:
+        row position="absolute" left=0 right=0 top=(h * 56) align-items="flex-start" gap="space.sm":
+          text `${(from + h) > 12 ? from + h - 12 : from + h}${(from + h) < 12 ? " am" : " pm"}` class=TypeLabel color="text.tertiary" width=48 margin-top=-6
+          view flex=1 height=1 background-color="border.hairline"
+      for e in events key=e.id:
+        button press=open(e.id) aria-label=e.title position="absolute" left=56 right=0 top=((e.start / 60 - from) * 56 + 2) height=max(28, (e.end - e.start) / 60 * 56 - 4) border-radius="radius.sm" padding-left="space.sm" padding-top="space.xs" border-left-width=3 border-left-style="solid" border-left-color=`crew.${e.crew}.fill` background-color=`crew.${e.crew}.tint` display="flex" flex-direction="column" align-items="flex-start" gap="space.xxs" overflow="hidden":
+          text e.title class=TypeSubheadStrong color=`crew.${e.crew}.ink`
+          text e.place class=TypeCaption color=`crew.${e.crew}.ink` opacity=0.8
+      if now > from * 60 && now < to * 60:
+        row position="absolute" left=48 right=0 top=((now / 60 - from) * 56) align-items="center":
+          view width=8 height=8 border-radius="radius.pill" background-color="status.critical"
+          view flex=1 height=2 background-color="status.critical"

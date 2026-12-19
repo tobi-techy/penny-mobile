@@ -1,0 +1,21 @@
+use Day from "./types.contract"
+use TypeLabel, TypeHeadline from "../../design/typography.contract"
+
+// WeekStrip: seven days across the top of the calendar. The chosen day inverts,
+// today keeps an outline, and a dot under a day means something is booked.
+
+style DayCell(selected: bool, today: bool):
+  width=44  height=64  border-radius="radius.md"
+  display="flex"  flex-direction="column"  align-items="center"  justify-content="center"  gap="space.xxs"
+  background-color=(selected ? "control.primary.fill" : "surface.page")
+  color=(selected ? "control.primary.ink" : "text.primary")
+  border-width=1  border-style="solid"  border-color=(today && !selected ? "border.strong" : (selected ? "control.primary.fill" : "surface.page"))
+
+component WeekStrip(days: Day[7], selected: string, today: string, choose: action(string)):
+  view:
+    row justify-content="space-between" role="tablist" aria-label="Week":
+      for d in days key=d.key:
+        button press=choose(d.key) role="tab" aria-selected=(d.key == selected) aria-label=`${d.weekday} ${d.date}` style=[DayCell(d.key == selected, d.key == today)]:
+          text d.weekday.toUpperCase() class=TypeLabel opacity=0.7
+          text `${d.date}` class=TypeHeadline
+          view width=4 height=4 border-radius="radius.pill" background-color=(d.busy > 0 ? (d.key == selected ? "control.primary.ink" : "crew.penny.fill") : "surface.page") opacity=(d.busy > 0 ? 1 : 0)

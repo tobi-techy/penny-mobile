@@ -1,0 +1,28 @@
+use CrewMark from "../crew-mark.contract"
+use TypeBody, TypeFootnote, TypeMono, TypeSubheadStrong from "../../design/typography.contract"
+
+// Slot: a time Penny proposes, with the reason it fits.
+type Slot = {
+  id: string,
+  day: string,
+  time: string,
+  why: string,
+}
+
+// SlotPicker: Penny asks one question ("When should I put the call?") with three answers.
+// Picking one books it; "None of these" hands the choice back.
+component SlotPicker(question: string, slots: Slot[3], chosen: string, pick: action(string), decline: action()):
+  view:
+    column gap="space.md" background-color="surface.raised" border-radius="radius.lg" padding="space.lg" box-shadow="shadow.card":
+      row align-items="center" gap="space.sm":
+        CrewMark(crew="penny", size="sm")
+        text question class=TypeBody font-weight=500 color="text.primary" flex=1
+      column gap="space.sm":
+        for s in slots key=s.id:
+          button press=pick(s.id) aria-pressed=(s.id == chosen) aria-label=`${s.day} ${s.time}` display="flex" flex-direction="row" align-items="center" gap="space.md" padding="space.md" border-radius="radius.md" border-width=1 border-style="solid" border-color=(s.id == chosen ? "control.primary.fill" : "border.hairline") background-color=(s.id == chosen ? "surface.sunken" : "surface.raised"):
+            column width=92 align-items="flex-start":
+              text s.day class=TypeSubheadStrong color="text.primary"
+              text s.time class=TypeMono color="text.secondary"
+            text s.why class=TypeFootnote color="text.secondary" flex=1 text-align="left"
+      button press=decline aria-label="None of these" buttonStyle="plain" align-self="flex-start":
+        text "None of these, I'll pick" class=TypeFootnote color="text.link"
