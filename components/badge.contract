@@ -1,11 +1,12 @@
 use TypeCaption, TypeLabel from "../design/typography.contract"
 
-// Badge: a status in words. tone: "neutral" | "positive" | "caution" | "critical" | "info".
+// Badge: a status in words. 24px, 5px corners; the default tone is pink on blush (cheatsheet).
+// tone: "neutral" | "positive" | "caution" | "critical" | "info".
 style BadgeFrame(tone: string):
   display="flex"  flex-direction="row"  align-items="center"  gap="space.xs"
-  height=24  padding-left="space.sm"  padding-right="space.sm"  border-radius="radius.xs"
-  background-color=(tone == "positive" ? "status.positive.tint" : (tone == "caution" ? "status.caution.tint" : (tone == "critical" ? "status.critical.tint" : (tone == "info" ? "status.info.tint" : "surface.sunken"))))
-  color=(tone == "positive" ? "status.positive" : (tone == "caution" ? "status.caution" : (tone == "critical" ? "status.critical" : (tone == "info" ? "status.info" : "text.secondary"))))
+  height="size.badge"  padding-left="space.sm"  padding-right="space.sm"  border-radius="radius.badge"
+  background-color=(tone == "positive" ? "status.positive.tint" : (tone == "caution" ? "status.caution.tint" : (tone == "critical" ? "status.critical.tint" : (tone == "info" ? "status.info.tint" : "badge.fill"))))
+  color=(tone == "positive" ? "status.positive" : (tone == "caution" ? "status.caution" : (tone == "critical" ? "status.critical" : (tone == "info" ? "status.info" : "badge.ink"))))
 
 component Badge(label: string, tone: string = "neutral", dot: bool = false):
   view:

@@ -36,15 +36,19 @@ theme
   surface.inverse = light-dark(#2e2425, #f4f1ef)
 
   // Text
-  text.primary = light-dark(#2e2425, #f4f1ef)  pair=surface.page
-  text.secondary = light-dark(#7a7070, #a8a09e)  pair=surface.page
-  text.tertiary = light-dark(#a39a98, #7a7270)
+  text.primary = light-dark(#434356, #ededf2)  pair=surface.page
+  text.secondary = light-dark(#838693, #9a9caa)  pair=surface.page
+  text.tertiary = light-dark(#a9abb6, #6f7180)
   text.inverse = light-dark(#ffffff, #2e2425)  pair=surface.inverse
   text.link = light-dark(#1f6fd1, #6cb6ff)
 
   // Borders
-  border.hairline = light-dark(#eeecea, #2c2828)
-  border.strong = light-dark(#dedad7, #3a3534)
+  border.hairline = light-dark(#f3f4f6, #26272e)
+  border.strong = light-dark(#e5e7eb, #34353d)
+
+  // Badge: the cheatsheet badge, pink on blush
+  badge.fill = light-dark(#fdf2f8, #3a1028)
+  badge.ink = light-dark(#e60076, #ff7ab8)  pair=badge.fill
 
   // Status: one colour, one meaning
   status.positive = light-dark(#16a34a, #3ed68e)
@@ -134,6 +138,8 @@ theme
   space.screen = 16px
 
   // Radius
+  radius.badge = 5px
+  radius.control = 6px
   radius.xs = 6px
   radius.sm = 10px
   radius.md = 14px
@@ -150,9 +156,12 @@ theme
   size.avatar.sm = 28px
   size.avatar.md = 36px
   size.avatar.lg = 48px
+  size.nav = 30px
+  size.badge = 24px
   size.control.sm = 32px
-  size.control.md = 44px
-  size.control.lg = 52px
+  size.control.md = 32px
+  size.control.lg = 44px
+  size.row = 80px
   size.hairline = 1px
 
   // Type scale (Allo for words, Geist Mono for numbers, codes and tags)
@@ -177,11 +186,11 @@ theme
   type.callout.leading = 20px
   type.callout.tracking = -0.1px
   type.subhead.size = 14px
-  type.subhead.leading = 19px
-  type.subhead.tracking = -0.1px
+  type.subhead.leading = 20px
+  type.subhead.tracking = -0.15px
   type.footnote.size = 13px
   type.footnote.leading = 18px
-  type.footnote.tracking = 0px
+  type.footnote.tracking = -0.15px
   type.caption.size = 12px
   type.caption.leading = 16px
   type.caption.tracking = 0px

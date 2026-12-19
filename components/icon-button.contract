@@ -1,16 +1,16 @@
-// Round icon button. "floating" buttons are Liquid Glass on iOS 26 (a blur on the web),
-// sitting over the thread like the chat nav; the rest sit on a soft grey fill.
+// Icon button for the nav: 30px, 6px corners, 16px icon (design cheatsheet).
+// "floating" buttons are Liquid Glass on iOS 26 (a blur on the web) when they sit over content.
 
-style IconButtonFrame(floating: bool):
-  width="size.control.md"  height="size.control.md"  border-radius="radius.pill"
+style IconButtonFrame:
+  width="size.nav"  height="size.nav"  border-radius="radius.control"
   display="flex"  align-items="center"  justify-content="center"
   color="text.primary"
 
 component IconButton(symbol: string, label: string, press: action(), floating: bool = true, testId: string = ""):
   view:
     if floating:
-      button press=press aria-label=label testId=testId buttonStyle="glass" style=[IconButtonFrame(true)]:
-        image symbol width="size.icon.md" height="size.icon.md" aria-hidden=true
+      button press=press aria-label=label testId=testId buttonStyle="glass" class=IconButtonFrame:
+        image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
     else:
-      button press=press aria-label=label testId=testId style=[IconButtonFrame(false)] background-color="control.secondary.fill":
-        image symbol width="size.icon.md" height="size.icon.md" aria-hidden=true
+      button press=press aria-label=label testId=testId class=IconButtonFrame background-color="control.secondary.fill":
+        image symbol width="size.icon.sm" height="size.icon.sm" aria-hidden=true
