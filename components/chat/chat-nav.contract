@@ -1,0 +1,19 @@
+use TypeName, TypeHeader from "../../design/typography.contract"
+
+// ChatNav: Penny's own bar, 30px tall (cheatsheet). Left: Penny's mark, name and what the crew is
+// doing now. Right: search and crew as 30px glass buttons with 6px corners and 16px icons.
+component ChatNav(search: action(), openPenny: action(), openCrew: action(), crew: string = "penny", status: string = "2 things running"):
+  view:
+    row align-items="center" justify-content="space-between" padding-top="space.sm" padding-bottom="space.sm" glassGroup=8:
+      button press=openPenny aria-label=`Penny, ${status}` buttonStyle="plain" height="size.nav" display="flex" flex-direction="row" align-items="center" gap="space.sm":
+        view width="size.nav" height="size.nav" border-radius="radius.control" background-color=`crew.${crew}.fill` display="flex" align-items="center" justify-content="center" color="crew.mark.ink":
+          image `symbol:icon.crew.${crew}` width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+        text "Penny" class=TypeName color="text.primary"
+        row align-items="center" gap="space.xs":
+          view width=6 height=6 border-radius="radius.pill" background-color="status.positive"
+          text status class=TypeHeader color="text.secondary"
+      row gap="space.xs":
+        button press=search aria-label="Search" buttonStyle="glass" width="size.nav" height="size.nav" border-radius="radius.control" display="flex" align-items="center" justify-content="center" color="text.primary":
+          image "symbol:search" width="size.icon.sm" height="size.icon.sm" aria-hidden=true
+        button press=openCrew aria-label="Your crew" buttonStyle="glass" width="size.nav" height="size.nav" border-radius="radius.control" display="flex" align-items="center" justify-content="center" color="text.primary":
+          image "symbol:people" width="size.icon.sm" height="size.icon.sm" aria-hidden=true

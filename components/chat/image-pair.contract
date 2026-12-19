@@ -1,0 +1,8 @@
+// ImagePair: two picks side by side, each a tap to choose ("a mug or a bag of beans").
+component ImagePair(first: string, firstLabel: string, second: string, secondLabel: string, pick: action(string)):
+  view:
+    row gap="space.sm" width="100%":
+      button press=pick(firstLabel) aria-label=firstLabel flex=1 padding=0 border-radius="radius.lg" overflow="hidden" background-color="surface.sunken":
+        image first width="100%" aspect-ratio=1 object-fit="cover" alt=firstLabel
+      button press=pick(secondLabel) aria-label=secondLabel flex=1 padding=0 border-radius="radius.lg" overflow="hidden" background-color="surface.sunken":
+        image second width="100%" aspect-ratio=1 object-fit="cover" alt=secondLabel

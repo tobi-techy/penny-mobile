@@ -1,0 +1,10 @@
+use TypeCallout, TypeCaption from "../../design/typography.contract"
+
+// PlaceCard: a rich link for a place Penny booked. Map on top, the name, one action.
+component PlaceCard(name: string, detail: string, image: string, press: action(), testId: string = ""):
+  view:
+    button press=press aria-label=`${name}, ${detail}` testId=testId width="66%" max-width=256 padding=0 border-radius="radius.lg" overflow="hidden" background-color="bubble.incoming.fill" display="flex" flex-direction="column" align-items="stretch":
+      image image width="100%" height=120 object-fit="cover" alt=""
+      column padding-left=14 padding-right=14 padding-top="space.sm" padding-bottom="space.md" gap="space.xxs" align-items="flex-start":
+        text name class=TypeCallout font-weight=500 color="text.primary"
+        text detail class=TypeCaption color="text.secondary"
